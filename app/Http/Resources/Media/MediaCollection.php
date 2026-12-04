@@ -3,16 +3,16 @@
 namespace App\Http\Resources\Media;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Attributes\Collects;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 
+#[Collects(MediaResource::class)]
 class MediaCollection extends ResourceCollection
 {
-    public $collects = MediaResource::class;
-
     /**
-     * Transform the resource into an array.
+     * Transform the resource collection into an array.
      *
-     * @return array<string, mixed>
+     * @return array<int|string, mixed>
      */
     public function toArray(Request $request): array
     {
